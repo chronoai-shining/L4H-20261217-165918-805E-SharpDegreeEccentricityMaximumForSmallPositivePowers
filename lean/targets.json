@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-165918-805E-SharpDegreeEccentricityMaximumForSmallPositivePowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5b865523312c0b9c2d75f17cba9d7e7105f575b1fca4edb9a2e63b996d3180d7",
+      "source": {
+        "revision": "e263df0a087f7c1afa65de473a0415e96cb2bb67",
+        "path": "README.md",
+        "sha256": "fdadce4ae33877abdff1ebcfb2a724cb5b293b01eeeb7fd8a5cc71dd93261ef4",
+        "authors": [
+          "Darja Rupnik Poklukar"
+        ],
+        "locator": "Section 7, final paragraph, the sentence on eccentricity exponents strictly between zero and one.",
+        "prior_credit": "Casselgren and Masre posed the general bounds problem. Poklukar proved the canonical caterpillar reduction for eccentricity exponents at least one, and identified the smaller positive exponent range as a remaining direction."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that the sharp upper bound is $\\max_D S(D)$ for the candidate diameters defined below. For each candidate $D$, form a tree from the path $u_0,\\ldots,u_D$ by attaching $k_j$ leaves to the internal vertex of rank $j$, starting with rank zero. Order the internal vertices by increasing distance from the nearer endpoint, using the smaller path index first in a tie. Prove that the candidate set is nonempty and each constructed tree has diameter $D$, exact maximum degree $\\Delta$ and index $S(D)$. Equality holds precisely for trees isomorphic to a constructed tree whose score reaches the largest candidate score. Include every tied diameter.\n\n$$\n\\begin{gathered}\nc=\\Delta-2,\\qquad K=n-1-D,\\qquad 2\\le D<n,\\quad c\\le K\\le c(D-1),\\\\\ne_j=D-\\lfloor j/2\\rfloor-1,\\qquad k_j=\\min\\{c,\\max\\{0,K-cj\\}\\},\\qquad 0\\le j\\le D-2,\\\\\nS(D)=2D^b+\\sum_{j=0}^{D-2}\\big((k_j+2)^a e_j^b+k_j(e_j+1)^b\\big).\n\\end{gathered}\n$$",
+          "title": "Sharp maximum of the degree-eccentricity index for small positive eccentricity exponents",
+          "value": "Verify a sharp upper bound and recover every equality tree for the remaining small-exponent range."
+        },
+        "zh": {
+          "statement": "证明下式所给的候选直径上的 $\\max_D S(D)$ 是尖锐上界。对每个候选 $D$，从路径 $u_0,\\ldots,u_D$ 出发，在排名为 $j$ 的内部顶点挂 $k_j$ 片叶子，排名从零开始。内部点按到较近端点的距离从小到大排列，同距时路径下标较小的点在前。证明候选集非空，每棵构造树的直径为 $D$，精确最大度为 $\\Delta$，指数值为 $S(D)$。等号成立当且仅当该树与一棵取得最高候选分数的构造树同构。保留所有并列直径。\n\n$$\n\\begin{gathered}\nc=\\Delta-2,\\qquad K=n-1-D,\\qquad 2\\le D<n,\\quad c\\le K\\le c(D-1),\\\\\ne_j=D-\\lfloor j/2\\rfloor-1,\\qquad k_j=\\min\\{c,\\max\\{0,K-cj\\}\\},\\qquad 0\\le j\\le D-2,\\\\\nS(D)=2D^b+\\sum_{j=0}^{D-2}\\big((k_j+2)^a e_j^b+k_j(e_j+1)^b\\big).\n\\end{gathered}\n$$",
+          "title": "偏心指数介于零和一时度—偏心率指数的尖锐上界",
+          "value": "验证小正偏心指数范围的尖锐上界和全部达界树。"
+        }
+      }
+    }
+  }
 }
