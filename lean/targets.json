@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5b865523312c0b9c2d75f17cba9d7e7105f575b1fca4edb9a2e63b996d3180d7",
-      "source": {
-        "revision": "e263df0a087f7c1afa65de473a0415e96cb2bb67",
-        "path": "README.md",
-        "sha256": "fdadce4ae33877abdff1ebcfb2a724cb5b293b01eeeb7fd8a5cc71dd93261ef4",
-        "authors": [
-          "Darja Rupnik Poklukar"
-        ],
-        "locator": "Section 7, final paragraph, the sentence on eccentricity exponents strictly between zero and one.",
-        "prior_credit": "Casselgren and Masre posed the general bounds problem. Poklukar proved the canonical caterpillar reduction for eccentricity exponents at least one, and identified the smaller positive exponent range as a remaining direction."
-      },
       "reading": {
         "en": {
           "statement": "Prove that the sharp upper bound is $\\max_D S(D)$ for the candidate diameters defined below. For each candidate $D$, form a tree from the path $u_0,\\ldots,u_D$ by attaching $k_j$ leaves to the internal vertex of rank $j$, starting with rank zero. Order the internal vertices by increasing distance from the nearer endpoint, using the smaller path index first in a tie. Prove that the candidate set is nonempty and each constructed tree has diameter $D$, exact maximum degree $\\Delta$ and index $S(D)$. Equality holds precisely for trees isomorphic to a constructed tree whose score reaches the largest candidate score. Include every tied diameter.\n\n$$\n\\begin{gathered}\nc=\\Delta-2,\\qquad K=n-1-D,\\qquad 2\\le D<n,\\quad c\\le K\\le c(D-1),\\\\\ne_j=D-\\lfloor j/2\\rfloor-1,\\qquad k_j=\\min\\{c,\\max\\{0,K-cj\\}\\},\\qquad 0\\le j\\le D-2,\\\\\nS(D)=2D^b+\\sum_{j=0}^{D-2}\\big((k_j+2)^a e_j^b+k_j(e_j+1)^b\\big).\n\\end{gathered}\n$$",
@@ -35,7 +23,43 @@
           "title": "偏心指数介于零和一时度—偏心率指数的尖锐上界",
           "value": "验证小正偏心指数范围的尖锐上界和全部达界树。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Δ=2 时 c=0 强制 K=0，D=n−1，唯一路径且无叶标签进入附接分支。Δ=n−1 时仅 D=2，得星。b=1 落在相邻已证区间，b=0、a=0 和 n=2 超出固定目标。",
+        "correspondence": {
+          "conclusion": "可行直径存在，每个可行直径的规范树实现其直径、精确最大度和分数。候选分数的最大值是普遍上界，等号充要条件保留全部最高分直径的规范同构类。",
+          "correspondence": "冻结 README 的可行区间、每个秩的偏心率和挂叶数、分数以及邻接构造分别对应 feasible、score 与 matches。wishpool_target_prop 以领先所有候选的分数表达最大值，逐个断言候选实现，并把所有并列候选纳入等号充要条件。",
+          "definitions": "度–偏心率指数为度幂与偏心率幂之积的顶点和。SmallPower.feasible 编码 c≤K≤c(D−1)，score 编码路径及挂叶贡献，matches 以顶点双射和双向邻接刻画与按秩挂叶的规范树同构。",
+          "hypotheses": "n、Δ 为自然数，n≥3，2≤Δ≤n−1。a、b 为实数，a<0、0<b<1。图须为树且最大度恰为 Δ。",
+          "reviewer": "site-review-MFWjUaQ2quh53DHq8IrQ6QXJQosy_sIKKR_f6vI4YMg",
+          "scope": "这是 Poklukar 所设 n≥3 树类的 0<b<1 上界子问。定理 4.9 的毛毛虫最大化结果覆盖 b≥1，另说明 Δ=2 的路径。第 7 节所列一般 a<0、b≥1 的最优直径及并列对双参数的依赖，以及最小值方向，均属其他子问。冻结目标用有限分数比较保留全部并列。",
+          "source_statement": "Poklukar arXiv:2612.16448v1 §7 末段指出 0<b<1 时毛毛虫归约的增量不等式反向，极大树形仍需分析。Casselgren–Masre Problem 3.1（印刷页 219）是 a<0、b>0 的上下界原题。"
+        },
+        "dependencies": "问题来自 Poklukar v1 §7 及 Casselgren–Masre Problem 3.1。局部数学论证使用 §2 的直径端点偏心率性质、相邻区间的规范构造思想、加强的叶子迁移及挂叶分配交换。Lean 文本使用 Mathlib 有限简单图、自然数运算及 Real.rpow。正式 Lean 验证等待官方回执。",
+        "domains": "图域为 Fin n 上最大度恰为 Δ 的有限简单树。自然数 d 为候选直径，j 为从零开始的内部点秩，e_j 与 k_j 为自然数。指数与分数为实数。",
+        "evidence": {
+          "audit_sha256": "3bebbefe2945193942a25d2b04b77425b4d248b5da3178cbd4b12a9ad4f309d3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3dbaf22949b585ee686f6ba09ae8e345998711fb0af1a5271e339517a60a99f9"
+        },
+        "nonvacuity": "D=n−Δ+1 满足 2≤D<n 且 K=c，因此可行。每个候选有实际树见证，有限非空直径集合有最大分数。",
+        "preparer": "site-publication-e263df0a087f7c1afa65de473a0415e96cb2bb67",
+        "reviewer": "site-review-MFWjUaQ2quh53DHq8IrQ6QXJQosy_sIKKR_f6vI4YMg",
+        "source_sha256": "fdadce4ae33877abdff1ebcfb2a724cb5b293b01eeeb7fd8a5cc71dd93261ef4",
+        "target_digest": "5b865523312c0b9c2d75f17cba9d7e7105f575b1fca4edb9a2e63b996d3180d7"
+      },
+      "source": {
+        "authors": [
+          "Darja Rupnik Poklukar"
+        ],
+        "locator": "Section 7, final paragraph, the sentence on eccentricity exponents strictly between zero and one.",
+        "path": "README.md",
+        "prior_credit": "Casselgren and Masre posed the general bounds problem. Poklukar proved the canonical caterpillar reduction for eccentricity exponents at least one, and identified the smaller positive exponent range as a remaining direction.",
+        "revision": "e263df0a087f7c1afa65de473a0415e96cb2bb67",
+        "sha256": "fdadce4ae33877abdff1ebcfb2a724cb5b293b01eeeb7fd8a5cc71dd93261ef4"
+      },
+      "state": "ready",
+      "target_digest": "5b865523312c0b9c2d75f17cba9d7e7105f575b1fca4edb9a2e63b996d3180d7"
     }
   }
 }

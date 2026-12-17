@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "在路径和星上仍用同一顶点和。正的度与偏心率使所有实数幂均适用。",
+      "clause": "index",
+      "conclusion": "Lean 分数比较的图指数与两篇来源及冻结 README 的指数一致。",
+      "definitions": "SmallPower.index 将每个顶点的度和偏心率用 Real.rpow 取幂，再相乘求和。有限树连通，T.eccent 的 toNat 保留有限距离值。",
+      "dependencies": "Casselgren–Masre 第 213 页与 Poklukar §2 的指数定义，Mathlib 的有限图和实数幂。",
+      "hypotheses": "参与对象满足 n≥3、IsTree 和精确最大度约束，度及偏心率为正。a<0、0<b<1。",
+      "nonvacuity": "n=3、Δ=2 的路径提供树见证，其他允许参数由规范构造给出。",
+      "quantifiers": "对每棵允许树和给定实指数遍历 Fin n 的全部顶点。",
+      "scope_and_credit": "指数沿用 Casselgren–Masre 与 Poklukar 的定义。该候选对小正偏心指数取最大值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Δ=2 和 Δ=n−1 包含在内。n=2、a=0、b=0、b=1 超出此目标。",
+      "clause": "domain",
+      "conclusion": "冻结 README 和声明采用相同树域及严格小正指数范围。",
+      "definitions": "delta 表示精确最大度。主声明后续使用 Fin n、T.IsTree 与 T.maxDegree=delta 限定图域。",
+      "dependencies": "Poklukar §2 的树域和 §7 的小正指数子问。主声明在实现与比较处显式要求 IsTree 和精确最大度。",
+      "hypotheses": "n≥3，2≤delta≤n−1，a<0，0<b，b<1。",
+      "nonvacuity": "对每组允许 n 和 Δ，D=n−Δ+1 可行并有对应树。",
+      "quantifiers": "对任意 n、delta : ℕ 及 a、b : ℝ，在函数箭头所列域内断言全部三部分。",
+      "scope_and_credit": "本目标沿用 Poklukar 的 n≥3 约定，处理原问题的 0<b<1 上界子域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c=0 时所有 k_j 都为零，D=n−1。K 处于容量上端时所有内部点填满，仍用同一公式。",
+      "clause": "feasible-scores",
+      "conclusion": "Lean 分数正是两个端点贡献 2D^b 加上各个秩的内部点与挂叶贡献。",
+      "definitions": "c=Δ−2，K=n−1−D。Nat 减法把 K−cj 截断到零，再以 min c 限制容量。j/2 取自然数整除。Finset.range (d−1) 枚举全部相应秩。",
+      "dependencies": "自然数截断减法、有序路径的偏心率公式、有限顶点求和。",
+      "hypotheses": "2≤D<n，c≤K≤c(D−1)，并使用 n、Δ 和指数的主声明域。",
+      "nonvacuity": "取 D=n−Δ+1 得 K=c，且 D≥2 保证容量上界。",
+      "quantifiers": "对每个整数候选 D 及全部内部秩 0≤j≤D−2 计算分数。",
+      "scope_and_credit": "规范分数承接 Poklukar 相邻区间的构造，小正指数范围内的尖锐性由 #68 推导证明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "偶数 D 的中心仅编号一次。c=0 时 D=n−1，无额外叶标签。末组不足 c 时给出唯一部分填充数量。",
+      "clause": "canonical-shape",
+      "conclusion": "邻接关系实现 README 按最近端距离、同距按较小路径编号优先的规范树，每个内部点恰挂 k_j 片叶。",
+      "definitions": "标签 0 至 D 组成路径。额外叶的零基序号除以 c 得到秩 j，偶数秩选靠较小路径端的点，奇数秩选另一端。双向边关系加顶点双射实现图同构。",
+      "dependencies": "SmallPower.feasible 提供容量约束，SmallPower.score 提供每秩的挂叶数，Fin n ≃ Fin n 表示重标号。",
+      "hypotheses": "D 可行，d+1 至 n−1 的标签才是额外叶。c>0 时由容量上界保证叶子秩在内部点范围内。",
+      "nonvacuity": "取任一可行 D，路径边和额外叶边构成连通无环图，恒等双射给出 matches。",
+      "quantifiers": "对每个可行 D，以路径顶点和挂叶标签构图。存在一个 Fin n 的重标号，使任意两点的邻接与该构图一致。",
+      "scope_and_credit": "按秩规范树与 Poklukar 的毛毛虫框架对应，在 0<b<1 的极大性属于 #68 的延拓。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Δ=2 时见证是路径，Δ=n−1 时见证是星且只有 D=2。",
+      "clause": "candidate-realization",
+      "conclusion": "候选集非空，而且每个候选分数在实际树上实现。原路径保持所需直径，额外挂叶之间及挂叶到路径的距离不超过 D。",
+      "definitions": "见证同时满足 IsTree、精确最大度、diam=d、matches 和 index=score。",
+      "dependencies": "可行直径、分数公式及 canonical-shape 条款中的邻接构造。",
+      "hypotheses": "可行性给出路径长度及挂叶容量，K≥c 保证 c>0 时至少一个内部点填满。",
+      "nonvacuity": "D=n−Δ+1 可行，其规范树是实际图。所有其他可行 D 同样按秩构造。",
+      "quantifiers": "先存在一个可行 d。然后每个可行 d 都存在一棵树 T。",
+      "scope_and_credit": "逐候选实现是 #68 上界达界论证的一部分。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b=1 由相邻原文结果处理。可行集只有一个直径时，等号式直接选它。同分的多个直径可分别充当见证。",
+      "clause": "upper-bound-equality",
+      "conclusion": "所有允许树的指数至多为候选最大分数，且恰有与任一最高分候选规范树同构的树达界。每个并列直径都有实际见证并在等号式中保留。",
+      "definitions": "所有可行 e 的分数与 d 比较来表达最大值。等号一侧存在可行 e、与最高分相同且满足 matches T delta e。",
+      "dependencies": "本地已复核的叶子迁移严格增益、挂叶数的严格凸性和偏心率次序交换，以及等偏心率配对的路径反射。",
+      "hypotheses": "T 为树且 T.maxDegree=delta。d 可行且达到候选最大分数。a<0、0<b<1。",
+      "nonvacuity": "有限非空的候选集有最大分数，逐候选实现条款给出达界树。",
+      "quantifiers": "对每棵允许树 T 和每个分数不低于任何可行 e 的可行 d，断言上界及等号充要性。",
+      "scope_and_credit": "Poklukar v1 §7 提出小正指数的极大树方向，#68 的延拓给出该范围的尖锐上界及全部等号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 时 d=2。Lean 的自然数除法为全函数，c=0 时无标签使额外叶邻接分支成立。",
+      "clause": "path-boundary",
+      "conclusion": "唯一候选是 d=n−1。标签 0 至 n−1 已全用于路径，构造不加叶。",
+      "definitions": "feasible 中 c=delta−2=0。score 中 k=0，pathOrLeafEdge 在标签范围内只给相邻路径边。",
+      "dependencies": "SmallPower.feasible、SmallPower.score 及 SmallPower.pathOrLeafEdge，最大度二的有限树是路径。",
+      "hypotheses": "候选满足 2≤d<n 与 0≤K≤0，K=n−1−d。",
+      "nonvacuity": "n≥3 保证 d=n−1≥2，唯一路径为实际见证。",
+      "quantifiers": "对所有 n≥3 且 Δ=2 的可行 d。",
+      "scope_and_credit": "路径边界沿用 Poklukar §4 定理 4.9 所述独立路径情形，其唯一树形适用于此处的指数域。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3dbaf22949b585ee686f6ba09ae8e345998711fb0af1a5271e339517a60a99f9",
+  "repository": "lean4human/L4H-20261217-165918-805E-SharpDegreeEccentricityMaximumForSmallPositivePowers",
+  "reviewer_operation": "site-review-MFWjUaQ2quh53DHq8IrQ6QXJQosy_sIKKR_f6vI4YMg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已核对原问题与 Poklukar 提出的子问、保存的业务请求及 revision 1 的冻结文件。范围条款覆盖指数、实际树类、完整可行直径、显式分数、定序挂叶、逐候选实现和全部等号。已复核的本地论证将另一原直径端点的偏心率增益计入迁移，证实在 0<b<1 仍严格改善非毛毛虫，再以严格凸性和偏心率交换判定最优挂叶分配。等偏心率的反射对至多在一个位置被分开，两种安排相差路径反射。故每个全局极大树同构于一棵规范树，并列直径全由有限分数比较保留。Poklukar 提出小指数方向并给出相邻参数范围的结果，Casselgren 与 Masre 提出原问题，小指数延拓归于 #68 的本地工作。 https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p212.pdf#page=8 · https://arxiv.org/html/2612.16448v1#S7.p3.1",
+  "source_digest": "fdadce4ae33877abdff1ebcfb2a724cb5b293b01eeeb7fd8a5cc71dd93261ef4",
+  "target_id": "proposition"
+}
